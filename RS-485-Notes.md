@@ -1,0 +1,5 @@
+AquaLogic/ProLogic uses an RS-485 half-duplex bus running at 19200 baud (no parity, 8 data bits, 2 stop bits) to communicate with remotes, pumps, etc. Note the main control panel also sits on this bus (and is probably identical to the wired remotes aside from the color and extra buttons; the system works fine without one plugged in).
+
+Because the bus is half-duplex and doesn't appear to have a master, collision detection is an issue. The usual mechanism for performing half-duplex collision detection is to wait for the bus to be idle, then start writing bits, reading back what you have written. If you get a bit that isn't the same as what you wrote, you got a collision, so you have to back-off and retry later. See the SAE J1708 spec for an example of this.
+
+Since I'm just using a el-cheapo RS-485-to-Ethernet adapter, I don't have a way to handle collision detection at the bit-level. So if I have a packet to send I just wait for a keep-alive packet and then blast it out. This seems to work most of the time, but is obviously at the mercy of network congestion, OS scheduling, etc. etc.
