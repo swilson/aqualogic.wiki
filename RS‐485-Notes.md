@@ -1,5 +1,10 @@
-AquaLogic/ProLogic uses an RS-485 half-duplex bus running at 19200 baud (no parity, 8 data bits, 2 stop bits) to communicate with remotes, pumps, etc. Note the main control panel also sits on this bus (and is probably identical to the wired remotes aside from the color and extra buttons; the system works fine without one plugged in).
+AquaLogic/ProLogic uses an RS-485 half-duplex bus running at 19200 baud (no parity, 8 data bits, 2 stop bits) to communicate with remotes, pumps, etc. Note the main control panel also sits on this bus (and is identical to the wired remotes aside from the color and extra buttons; the system works fine without one plugged in).
 
-Because the bus is half-duplex and doesn't appear to have a master, collision detection is an issue. The usual mechanism for performing half-duplex collision detection is to wait for the bus to be idle, then start writing bits, reading back what you have written. If you get a bit that isn't the same as what you wrote, you got a collision, so you have to back-off and retry later. See the SAE J1708 spec for an example of this.
+An RS-485 bus either requires a master, or some form of collision detection. The Goldline Aqua Connect manual states:
 
-Since I'm just using a el-cheapo [RS-485-to-Ethernet adapter](https://www.usriot.com/products/rs485-to-ethernet-converter.html), I don't have a way to handle collision detection at the bit-level. So if I have a packet to send I just wait for a keep-alive packet and then blast it out. This seems to work most of the time, but is obviously at the mercy of network congestion, OS scheduling, etc. etc.
+> The Aqua Logic PS/Pro Logic PS is the master of the bus, and devices only transmit when queried. For example, to
+receive a keypress from any one of the remote controls, the Aqua Logic PS/Pro Logic PS requests pending keys every 100 ms, and then listens for an answer. If any remote control has a pending keypress, it is immediately sent back to the Aqua Logic PS/Pro Logic PS.
+
+A logic trace of the RS-485 bus shows that when a key is pressed the remote sends the response less than 1ms after the keep-alive packet. ![](rs485trace.png)
+
+Without a dedicated piece of hardware controlling the timing, all the code can do is wait for the keep-alive packet and then blast out the response. This seems to work most of the time, but is obviously at the mercy of network congestion, OS scheduling, etc. etc.
