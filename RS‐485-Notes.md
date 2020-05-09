@@ -2,10 +2,10 @@ AquaLogic/ProLogic uses an RS-485 half-duplex bus running at 19200 baud (no pari
 
 Pinouts on the control panel and the remotes are as follows:
 
-Red    -> +10V
-Black  -> A
-Yellow -> B
-Green  -> Ground
+    Red    -> +10V
+    Black  -> A
+    Yellow -> B
+    Green  -> Ground
 
 ![](p4_remote.png)
 
