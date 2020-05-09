@@ -1,5 +1,14 @@
 AquaLogic/ProLogic uses an RS-485 half-duplex bus running at 19200 baud (no parity, 8 data bits, 2 stop bits) to communicate with remotes, pumps, etc. Note the main control panel also sits on this bus (and is identical to the wired remotes aside from the color and extra buttons; the system works fine without one plugged in).
 
+Pinouts on the control panel and the remotes are as follows:
+
+Red    -> +10V
+Black  -> A
+Yellow -> B
+Green  -> Ground
+
+![](p4_remote.png)
+
 An RS-485 bus either requires a master, or some form of collision detection. The Goldline Aqua Connect manual states:
 
 > The Aqua Logic PS/Pro Logic PS is the master of the bus, and devices only transmit when queried. For example, to
