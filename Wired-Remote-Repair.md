@@ -2,7 +2,7 @@ One of my wired remotes (AQL-WW-P-4) stopped transmitting. It would beep when yo
 
 ![](bad_tx.png)
 
-The A & B lines show the inverted edata when receiving, but when transmitting they are not inverted!
+The top two traces are the A & B lines. The received data shows their signals are inverted, as expected. But when transmitting they are not inverted, which indicates something has gone wrong inside the transceiver.
 
 The transceiver is a MaxLinear SP3072EEN. Ordered a new one from Digi-Key, swapped it out and the remote is back in business.
 
